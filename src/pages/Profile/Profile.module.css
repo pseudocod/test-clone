@@ -1,0 +1,177 @@
+.profile {
+  position: relative;
+  min-height: 100dvh;
+  background-color: var(--surface-main);
+  color: var(--text-main);
+  padding: 1rem;
+  padding-top: 3rem;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.signOutBtn {
+  background: transparent;
+  border: none;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1rem, 5vw, 2rem);
+  font-weight: 700;
+  color: inherit;
+  cursor: pointer;
+
+  position: absolute;
+  bottom: 5%;
+  right: 3%;
+}
+
+.signOutBtn::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: var(--text-main);
+  transition: width 0.3s ease;
+}
+
+.signOutBtn:hover::after {
+  width: 100%;
+}
+
+.profileInformation {
+  margin-top: 2rem;
+}
+
+.profileHeader {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  font-family: "Anton", sans-serif;
+  letter-spacing: -1px;
+  font-size: clamp(1rem, 10vw, 10rem);
+  z-index: 1000;
+}
+
+.profileDescription {
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(1rem, 3vw, 2rem);
+  font-weight: 300;
+  color: var(--text-main);
+
+  position: absolute;
+  top: 50%;
+
+  transform: translateY(-50%);
+}
+
+.adminSpan {
+  font-size: clamp(1rem, 3vw, 2rem);
+}
+
+.seeArtistsBtn {
+  position: fixed;
+  bottom: 3%;
+  right: 60%;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  transition: all 0.3s ease;
+}
+
+.seeArtistsBtn.active {
+  transform: translateY(-500%);
+}
+
+.seeArtistsBtn.active svg {
+  transform: rotate(180deg);
+}
+
+.artistsNumber {
+  position: absolute;
+  font-family: "Anton", sans-serif;
+  font-size: clamp(4rem, 6vw, 6rem);
+  color: var(--brand-accent);
+
+  bottom: 10%;
+}
+
+@media (max-width: 768px) {
+  .profile {
+    min-height: 50vh;
+  }
+}
+
+.blob1 {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background-color: var(--brand-accent);
+  bottom: 100px;
+
+  right: 300px;
+  filter: blur(50px);
+  transition:
+    bottom 0.5s,
+    width 0.5s,
+    height 0.5s,
+    filter 0.5s;
+}
+
+.blob2 {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background-color: var(--brand-primary);
+  right: 800px;
+  top: 300px;
+  filter: blur(50px);
+  transition:
+    top 0.5s,
+    width 0.5s,
+    height 0.5s,
+    filter 0.5s;
+}
+
+.seeMessagesBtn {
+  cursor: pointer;
+  border: none;
+  position: absolute;
+  background: transparent;
+
+  bottom: 20%;
+  font-size: clamp(1rem, 5vw, 2rem);
+}
+
+.seeMessagesBtn::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: var(--text-main);
+  transition: width 0.3s ease;
+}
+
+.seeMessagesBtn:hover::after {
+  width: 100%;
+}
+
+/* .profileVideo {
+  position: absolute;
+  right: 10%;
+  top: 60%;
+  transform: translateY(-50%);
+  max-width: 700px;
+  border-radius: 3px;
+  object-fit: cover;
+} */
